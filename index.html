@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiesta de Thomas Tique | Confirmación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --party-red: #e94560;
+            --party-dark: #1a1a2e;
+            --party-blue: #16213e;
+            --party-glow: #0f3460;
+            --white: #ffffff;
+            --success: #22c55e;
+            --text-gray: #94a3b8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--party-dark);
+            margin: 0;
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .main-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: var(--party-blue);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        header {
+            padding: 50px 20px 30px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--party-glow) 0%, var(--party-blue) 100%);
+            border-radius: 0 0 40px 40px;
+            border-bottom: 3px solid var(--party-red);
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Bangers', cursive;
+            font-size: 42px;
+            letter-spacing: 2px;
+            color: var(--party-red);
+            text-shadow: 2px 2px 0px var(--white);
+        }
+
+        .view-section {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progreso de Invitados */
+        .progress-card {
+            background: var(--party-dark);
+            margin: -25px 20px 20px;
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            border: 1px solid var(--party-glow);
+        }
+
+        .bar-container {
+            background: #0f172a;
+            height: 14px;
+            border-radius: 7px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            background: linear-gradient(90deg, var(--party-red), #ff758c);
+            height: 100%;
+            width: 0%;
+            transition: 0.8s ease;
+        }
+
+        /* Grid de Confirmación */
+        .guest-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            padding-bottom: 40px;
+        }
+
+        .guest-card {
+            background: var(--party-dark);
+            border: 2px solid var(--party-glow);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { font-size: 12px; color: var(--party-red); font-weight: 600; margin-left: 5px; }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid var(--party-glow);
+            border-radius: 10px;
+            color: white;
+            box-sizing: border-box;
+            margin-top: 5px;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--party-red);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-confirm:hover { background: #ff5e78; transform: scale(1.02); }
+
+        /* Admin Styles */
+        .admin-badge {
+            background: var(--party-red);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 10px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-weight: bold;
+        }
+
+        .item-admin {
+            background: var(--party-dark);
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            align-items: center;
+            border-left: 4px solid var(--party-red);
+        }
+
+        .btn-del { background: #fee2e2; color: #ef4444; border: none; padding: 8px; border-radius: 8px; cursor: pointer; }
+
+        .info-party {
+            background: var(--party-glow);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    
+    <div id="client-view" class="view-section">
+        <header>
+            <h1>THOMAS TIQUE</h1>
+            <p style="margin-top: 5px; font-weight: 300;">¡Mi gran fiesta de cumpleaños!</p>
+        </header>
+
+        <div class="progress-card">
+            <span id="progress-text" style="font-size: 13px; font-weight: 600; color: var(--party-red);">Confirmando asistencia...</span>
+            <div class="bar-container">
+                <div id="bar-fill" class="bar-fill"></div>
+            </div>
+        </div>
+
+        <div class="info-party">
+            📍 <b>Lugar:</b> Arborizadora Alta  45, 72-21S<br>
+            📅 <b>Fecha:</b> Domingo, 3 de Mayo<br>
+            ⏰ <b>Hora:</b> 2:00 PM
+        </div>
+
+        <div class="guest-card">
+            <h3 style="margin-top: 0;">Confirma tu cupo aquí</h3>
+            <div class="input-group">
+                <label>NOMBRE COMPLETO</label>
+                <input type="text" id="guest-name" placeholder="Ej: Juan Pérez">
+            </div>
+            <div class="input-group">
+                <label>¿ASISTIRÁS?</label>
+                <select id="guest-status">
+                    <option value="Si">¡Sí, ahí estaré! 🔥</option>
+                    <option value="No">No puedo ir 😢</option>
+                </select>
+            </div>
+            <button class="btn-confirm" onclick="registerGuest()">ENVIAR CONFIRMACIÓN</button>
+        </div>
+    </div>
+
+    <div id="admin-view" class="view-section">
+        <span class="admin-badge">CONTROL DE LISTA</span>
+        <header>
+            <h1 style="color: white; text-shadow: none; font-size: 30px;">ADMINISTRADOR</h1>
+            <p>Lista interna de confirmados</p>
+        </header>
+
+        <div id="admin-list" style="margin-top: 20px;"></div>
+        
+        <div style="text-align: center; margin-top: 30px; padding-bottom: 20px;">
+            <button onclick="resetApp()" style="font-size: 10px; color: var(--text-gray); border: none; background: none; text-decoration: underline; cursor: pointer;">Reiniciar toda la lista</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const STORAGE_KEY = 'thomas_party_db';
+
+    function getDB() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+    }
+
+    function saveDB(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        render();
+    }
+
+    function registerGuest() {
+        const nameInp = document.getElementById('guest-name');
+        const statusInp = document.getElementById('guest-status');
+        
+        if (nameInp.value.trim().length < 3) {
+            alert("Por favor, ingresa tu nombre completo.");
+            return;
+        }
+
+        const db = getDB();
+        db.push({
+            id: Date.now(),
+            name: nameInp.value.trim(),
+            status: statusInp.value,
+            date: new Date().toLocaleString()
+        });
+
+        saveDB(db);
+        nameInp.value = "";
+        alert("¡Gracias! Tu respuesta ha sido registrada.");
+    }
+
+    function removeGuest(id) {
+        if (confirm("¿Eliminar este registro?")) {
+            const db = getDB().filter(g => g.id !== id);
+            saveDB(db);
+        }
+    }
+
+    function resetApp() {
+        if (confirm("¿Borrar toda la lista de invitados?")) {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+    }
+
+    function render() {
+        const db = getDB();
+        const params = new URLSearchParams(window.location.search);
+        const isAdmin = params.get('modo') === 'admin';
+
+        document.getElementById('admin-view').classList.toggle('active', isAdmin);
+        document.getElementById('client-view').classList.toggle('active', !isAdmin);
+
+        // Barra de Progreso (Supongamos un cupo de 50 personas)
+        const cupoMaximo = 50;
+        const confirmados = db.filter(g => g.status === 'Si').length;
+        const percent = (confirmados / cupoMaximo) * 100;
+        
+        document.getElementById('bar-fill').style.width = Math.min(percent, 100) + "%";
+        document.getElementById('progress-text').innerText = `${confirmados} personas confirmadas para la fiesta`;
+
+        // Render Admin List
+        const adminList = document.getElementById('admin-list');
+        adminList.innerHTML = '';
+        
+        db.forEach(g => {
+            adminList.innerHTML += `
+                <div class="item-admin">
+                    <div style="flex:1">
+                        <strong style="color:white">${g.name}</strong><br>
+                        <small style="color:${g.status === 'Si' ? 'var(--success)' : 'var(--party-red)'}">
+                            ${g.status === 'Si' ? '✅ ASISTIRÁ' : '❌ NO ASISTIRÁ'}
+                        </small>
+                        <div style="font-size:9px; color:var(--text-gray)">${g.date}</div>
+                    </div>
+                    <button class="btn-del" onclick="removeGuest(${g.id})">🗑️</button>
+                </div>
+            `;
+        });
+    }
+
+    window.onload = render;
+</script>
+
+</body>
+</html>
